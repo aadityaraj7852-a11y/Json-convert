@@ -1,0 +1,531 @@
+<div id="mockrise-app-wrapper">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+        
+        #mockrise-app-wrapper {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #1f2937;
+            max-width: 950px;
+            margin: 0 auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e5e7eb;
+            line-height: 1.6;
+        }
+        
+        #mockrise-app-wrapper .mr-header {
+            background: #ffffff;
+            color: #111827;
+            padding: 20px 24px;
+            font-size: 20px;
+            font-weight: 700;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        #mockrise-app-wrapper .mr-badge {
+            background: #eff6ff;
+            color: #2563eb;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #bfdbfe;
+        }
+
+        #mockrise-app-wrapper .mr-body { padding: 24px; }
+
+        #mockrise-app-wrapper .mr-input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #374151;
+            font-size: 14px;
+        }
+        
+        #mockrise-app-wrapper .mr-textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 13px;
+            resize: vertical;
+            box-sizing: border-box;
+            background: #f9fafb;
+            color: #374151;
+        }
+        #mockrise-app-wrapper .mr-textarea:focus {
+            border-color: #2563eb;
+            outline: none;
+            background: #ffffff;
+        }
+
+        #mockrise-app-wrapper .mr-settings {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+        #mockrise-app-wrapper .mr-setting-item label { 
+            font-size: 12px; 
+            color: #475569; 
+            font-weight: 600; 
+        }
+        #mockrise-app-wrapper .mr-setting-item input, 
+        #mockrise-app-wrapper .mr-setting-item select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            margin-top: 6px;
+            box-sizing: border-box;
+            font-size: 13px;
+            background: #ffffff;
+        }
+
+        #mockrise-app-wrapper .mr-btn {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        #mockrise-app-wrapper .mr-btn:hover { background: #1d4ed8; }
+
+        #mockrise-app-wrapper .mr-tabs {
+            display: flex;
+            margin-top: 30px;
+            border-bottom: 2px solid #e5e7eb;
+            gap: 10px;
+            overflow-x: auto;
+        }
+        #mockrise-app-wrapper .mr-tab {
+            padding: 10px 16px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #6b7280;
+            font-size: 14px;
+            position: relative;
+            bottom: -2px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        #mockrise-app-wrapper .mr-tab:hover { color: #111827; }
+        #mockrise-app-wrapper .mr-tab.active {
+            color: #2563eb;
+            border-bottom: 2px solid #2563eb;
+        }
+
+        #mockrise-app-wrapper .mr-tab-content { display: none; padding: 24px 0 0 0; }
+        #mockrise-app-wrapper .mr-tab-content.active { display: block; }
+
+        #mockrise-app-wrapper .mr-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        #mockrise-app-wrapper .mr-header-row h3 { margin: 0; font-size: 16px; color: #111827; }
+        
+        #mockrise-app-wrapper .mr-copy-btn {
+            background: #ffffff;
+            color: #374151;
+            border: 1px solid #d1d5db;
+            padding: 6px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        #mockrise-app-wrapper .mr-copy-btn:hover { background: #f3f4f6; }
+
+        #mockrise-app-wrapper .mr-edit-notice {
+            background: #ecfdf5;
+            color: #065f46;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            border: 1px solid #a7f3d0;
+            font-weight: 500;
+        }
+        #mockrise-app-wrapper .mr-book-q-block {
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #e5e7eb;
+            font-size: 15px;
+            color: #1f2937;
+        }
+        #mockrise-app-wrapper .editable-text {
+            border-bottom: 1px dashed transparent;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+        #mockrise-app-wrapper .editable-text:hover { background: #f1f5f9; cursor: text; border-bottom: 1px dashed #94a3b8;}
+        #mockrise-app-wrapper .editable-text:focus { outline: none; background: #fffbeb; border-bottom: 1px dashed #f59e0b;}
+
+        #mockrise-app-wrapper .mr-book-q-row { font-weight: 600; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px;}
+        #mockrise-app-wrapper .mr-book-opt-row { margin-bottom: 6px; padding-left: 28px; color: #4b5563; }
+        #mockrise-app-wrapper .mr-book-ans-row { margin-top: 12px; padding-left: 28px; font-size: 14px; color: #166534; font-weight: 500; }
+        #mockrise-app-wrapper .mr-book-ans-row select { padding: 2px 6px; border: 1px solid #bbf7d0; border-radius: 4px; background: #f0fdf4; color: #166534; font-weight: 600; cursor: pointer;}
+        #mockrise-app-wrapper .mr-book-exp-row { margin-top: 8px; padding-left: 28px; font-size: 14px; color: #475569; }
+
+    </style>
+
+    <div class="mr-header">
+        Mockrise Data Converter
+        <span class="mr-badge">v3.1 Smart Parser</span>
+    </div>
+    
+    <div class="mr-body">
+        <div class="mr-input-group">
+            <label>JSON Data पेस्ट करें (आप एक साथ 2-3 JSON भी पेस्ट कर सकते हैं):</label>
+            <textarea id="mrInput" class="mr-textarea" placeholder="यहाँ पेस्ट करें..."></textarea>
+        </div>
+
+        <div class="mr-settings" id="mrSettingsForm">
+            <div class="mr-setting-item">
+                <label>Quiz Title</label>
+                <input type="text" id="mrTitle" value="Rajasthan History Quiz" onchange="syncFromSettings()">
+            </div>
+            <div class="mr-setting-item">
+                <label>Category</label>
+                <input type="text" id="mrCat" value="Rajasthan History" onchange="syncFromSettings()">
+            </div>
+            <div class="mr-setting-item">
+                <label>App Module</label>
+                <input type="text" id="mrModule" value="History" onchange="syncFromSettings()">
+            </div>
+            <div class="mr-setting-item">
+                <label>Positive Marks (+)</label>
+                <input type="number" id="mrPM" value="2" step="0.5" onchange="syncFromSettings()">
+            </div>
+            <div class="mr-setting-item">
+                <label>Negative Marks (-)</label>
+                <input type="number" id="mrNM" value="0.66" step="0.01" onchange="syncFromSettings()">
+            </div>
+            <div class="mr-setting-item">
+                <label>Total Time (Min)</label>
+                <input type="number" id="mrTime" value="10" onchange="syncFromSettings()">
+            </div>
+            <div class="mr-setting-item">
+                <label>Passing (%)</label>
+                <input type="number" id="mrPass" value="60" onchange="syncFromSettings()">
+            </div>
+            <div class="mr-setting-item">
+                <label>Difficulty</label>
+                <select id="mrDiff" onchange="syncFromSettings()">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="mr-btn" onclick="processMockriseData()">
+            <i class="fas fa-magic"></i> Generate & Preview
+        </button>
+
+        <div class="mr-tabs">
+            <div class="mr-tab active" onclick="switchMrTab('mrPreviewTab', this)"><i class="fas fa-eye"></i> Preview</div>
+            <div class="mr-tab" onclick="switchMrTab('mrWebTab', this)"><i class="fas fa-globe"></i> Website</div>
+            <div class="mr-tab" onclick="switchMrTab('mrAppTab', this)"><i class="fas fa-mobile-alt"></i> App</div>
+            <div class="mr-tab" onclick="switchMrTab('mrTeleTab', this)"><i class="fab fa-telegram-plane"></i> Telegram</div>
+        </div>
+
+        <div id="mrPreviewTab" class="mr-tab-content active">
+            <div class="mr-edit-notice">
+                <i class="fas fa-lightbulb"></i> <b>टिप:</b> किसी भी सवाल, विकल्प या व्याख्या पर क्लिक करके उसे सीधे यहीं एडिट करें। आपके बदलाव अपने आप नीचे वाले कोड्स में सेव हो जाएंगे।
+            </div>
+            <div id="mrPreviewContainer" style="color: #6b7280; text-align: center; padding: 20px;">
+                डेटा प्रोसेस करने के लिए ऊपर बटन दबाएं...
+            </div>
+        </div>
+
+        <div id="mrWebTab" class="mr-tab-content">
+            <div class="mr-header-row">
+                <h3><i class="fas fa-code"></i> Blogger Post Template</h3>
+                <button class="mr-copy-btn" onclick="copyMrText('mrWebOutput', this)"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+            <textarea id="mrWebOutput" class="mr-textarea" style="height: 350px;" readonly></textarea>
+        </div>
+
+        <div id="mrAppTab" class="mr-tab-content">
+            <div class="mr-header-row">
+                <h3><i class="fas fa-laptop-code"></i> Application Format</h3>
+                <button class="mr-copy-btn" onclick="copyMrText('mrAppOutput', this)"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+            <textarea id="mrAppOutput" class="mr-textarea" style="height: 350px;" readonly></textarea>
+        </div>
+
+        <div id="mrTeleTab" class="mr-tab-content">
+            <div class="mr-header-row">
+                <h3><i class="fab fa-telegram"></i> Telegram Bot Format</h3>
+                <button class="mr-copy-btn" onclick="copyMrText('mrTeleOutput', this)"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+            <textarea id="mrTeleOutput" class="mr-textarea" style="height: 350px;" readonly></textarea>
+        </div>
+    </div>
+
+    <script>
+        let mrQuestionsData = [];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const fields = ['mrInput', 'mrTitle', 'mrCat', 'mrModule', 'mrPM', 'mrNM', 'mrTime', 'mrPass', 'mrDiff'];
+            fields.forEach(f => {
+                if(localStorage.getItem(f)) document.getElementById(f).value = localStorage.getItem(f);
+            });
+            if(document.getElementById('mrInput').value.trim() !== "") {
+                processMockriseData();
+            }
+        });
+
+        function saveToStorage() {
+            const fields = ['mrInput', 'mrTitle', 'mrCat', 'mrModule', 'mrPM', 'mrNM', 'mrTime', 'mrPass', 'mrDiff'];
+            fields.forEach(f => {
+                localStorage.setItem(f, document.getElementById(f).value);
+            });
+        }
+
+        function switchMrTab(tabId, element) {
+            document.querySelectorAll('#mockrise-app-wrapper .mr-tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('#mockrise-app-wrapper .mr-tab').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            element.classList.add('active');
+        }
+
+        function copyMrText(elementId, btn) {
+            const text = document.getElementById(elementId).value;
+            if(!text) return;
+            navigator.clipboard.writeText(text).then(() => {
+                const oldHtml = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => { btn.innerHTML = oldHtml; }, 2000);
+            });
+        }
+
+        function syncFromSettings() {
+            if(mrQuestionsData.length > 0) {
+                saveToStorage();
+                syncCodes();
+            }
+        }
+
+        function parseInputData(input) {
+            let extracted = [];
+            
+            const scriptRegex = /<script[^>]*>([\s\S]*?)<\/script>/gi;
+            let match;
+            while ((match = scriptRegex.exec(input)) !== null) {
+                try {
+                    let parsed = JSON.parse(match[1].trim());
+                    
+                    if(parsed.title) document.getElementById('mrTitle').value = parsed.title;
+                    if(parsed.category) document.getElementById('mrCat').value = parsed.category;
+                    if(parsed.totalTime) document.getElementById('mrTime').value = parsed.totalTime;
+                    if(parsed.positiveMarking) document.getElementById('mrPM').value = parsed.positiveMarking;
+                    if(parsed.negativeMarking) document.getElementById('mrNM').value = parsed.negativeMarking;
+                    if(parsed.passingScore) document.getElementById('mrPass').value = parsed.passingScore;
+
+                    if (parsed.questions) {
+                        parsed.questions.forEach(q => {
+                            extracted.push({ q: q.text, opt: q.options, ansIdx: q.correct, exp: q.explanation || "" });
+                        });
+                    }
+                } catch(e) {}
+            }
+
+            let rawText = input.replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '').trim();
+            
+            if (rawText) {
+                try {
+                    let parsed = JSON.parse(rawText);
+                    extractFromArray(parsed, extracted);
+                } catch(e) {
+                    let fixedText = rawText.replace(/\]\s*\[/g, '],[');
+                    try {
+                        let parsedMany = JSON.parse('[' + fixedText + ']');
+                        parsedMany.forEach(arr => extractFromArray(arr, extracted));
+                    } catch(err) {
+                        let objMatches = rawText.match(/\{[^{}]*\}/g);
+                        if(objMatches) {
+                            let tempArr = [];
+                            objMatches.forEach(objStr => {
+                                try { tempArr.push(JSON.parse(objStr)); } catch(ex){}
+                            });
+                            extractFromArray(tempArr, extracted);
+                        }
+                    }
+                }
+            }
+            return extracted;
+        }
+
+        function extractFromArray(arr, extracted) {
+            const letters = ['A', 'B', 'C', 'D'];
+            if (!Array.isArray(arr)) arr = [arr]; 
+            
+            arr.forEach(item => {
+                if(item.correct_index !== undefined) {
+                    extracted.push({ q: item.question, opt: item.options, ansIdx: item.correct_index, exp: item.explanation || "" });
+                } else if (item.answer !== undefined) {
+                    let idx = letters.indexOf(item.answer);
+                    if (idx === -1) idx = 0;
+                    extracted.push({ q: item.question, opt: item.option || item.options, ansIdx: idx, exp: item.solution || item.explanation || "" });
+                }
+            });
+        }
+
+        function processMockriseData() {
+            saveToStorage();
+            const input = document.getElementById('mrInput').value.trim();
+            if (!input) return;
+            
+            mrQuestionsData = parseInputData(input);
+            if(!mrQuestionsData || mrQuestionsData.length === 0) {
+                alert("JSON फॉर्मेट समझ नहीं आया। कृपया सही कोड पेस्ट करें।");
+                return;
+            }
+
+            renderBookPreview();
+            syncCodes();
+        }
+
+        function updateQData(index, field, value) { mrQuestionsData[index][field] = value.trim(); syncCodes(); }
+        function updateOptData(qIndex, optIndex, value) { mrQuestionsData[qIndex].opt[optIndex] = value.trim(); syncCodes(); }
+        function updateAnsData(qIndex, value) { mrQuestionsData[qIndex].ansIdx = parseInt(value); syncCodes(); }
+
+        function syncCodes() {
+            generateWebCode();
+            generateAppCode();
+            generateTeleCode();
+        }
+
+        function renderBookPreview() {
+            const container = document.getElementById('mrPreviewContainer');
+            container.innerHTML = '';
+            container.style.textAlign = "left";
+            
+            mrQuestionsData.forEach((item, index) => {
+                let block = document.createElement('div');
+                block.className = 'mr-book-q-block';
+                
+                let html = `
+                    <div class="mr-book-q-row">
+                        <span>Q${index + 1}.</span>
+                        <span class="editable-text" contenteditable="true" onblur="updateQData(${index}, 'q', this.innerText)">${item.q}</span>
+                    </div>`;
+                
+                const letters = ['A', 'B', 'C', 'D'];
+                item.opt.forEach((optText, oIndex) => {
+                    let lettr = letters[oIndex] || (oIndex+1);
+                    html += `
+                        <div class="mr-book-opt-row">
+                            ${lettr}) <span class="editable-text" contenteditable="true" onblur="updateOptData(${index}, ${oIndex}, this.innerText)">${optText}</span>
+                        </div>`;
+                });
+
+                let selectOptions = item.opt.map((_, i) => `<option value="${i}" ${i === item.ansIdx ? 'selected' : ''}>Option ${letters[i] || i+1}</option>`).join('');
+                html += `
+                    <div class="mr-book-ans-row">
+                        Ans: <select onchange="updateAnsData(${index}, this.value)">${selectOptions}</select>
+                    </div>
+                    <div class="mr-book-exp-row">
+                        Exp: <span class="editable-text" contenteditable="true" onblur="updateQData(${index}, 'exp', this.innerText)">${item.exp || "कोई व्याख्या नहीं..."}</span>
+                    </div>`;
+                
+                block.innerHTML = html;
+                container.appendChild(block);
+            });
+        }
+
+        function generateWebCode() {
+            const titleVal = document.getElementById('mrTitle').value || "Rajasthan History Quiz";
+            const catVal = document.getElementById('mrCat').value || "Rajasthan History";
+            const timeVal = parseInt(document.getElementById('mrTime').value) || 10;
+            const passVal = parseInt(document.getElementById('mrPass').value) || 60;
+            const diffVal = document.getElementById('mrDiff').value || "medium";
+            
+            const pmVal = parseFloat(document.getElementById('mrPM').value) || 2;
+            const nmVal = parseFloat(document.getElementById('mrNM').value) || 0.66;
+
+            const webData = {
+                title: titleVal,
+                description: "Mockrise के द्वारा बनाया गया क्विज",
+                category: catVal,
+                difficulty: diffVal,
+                totalTime: timeVal,
+                positiveMarking: pmVal,
+                negativeMarking: nmVal,
+                passingScore: passVal,
+                questions: mrQuestionsData.map(item => ({
+                    text: item.q,
+                    options: item.opt,
+                    correct: item.ansIdx,
+                    explanation: item.exp
+                }))
+            };
+            
+            const template = `<p>इस क्विज में <strong>${catVal}</strong> के महत्वपूर्ण प्रश्न हैं। ध्यान से पढ़ें और सही जवाब चुनें! 🎯</p>
+
+<script type="application/quiz+json">
+${JSON.stringify(webData, null, 2)}
+<\/script>
+
+`;
+            document.getElementById('mrWebOutput').value = template;
+        }
+
+        function generateAppCode() {
+            const mod = document.getElementById('mrModule').value || "History";
+            const pmVal = parseFloat(document.getElementById('mrPM').value) || 2;
+            const nmVal = parseFloat(document.getElementById('mrNM').value) || 0.66;
+            const letters = ['A', 'B', 'C', 'D'];
+
+            const appData = mrQuestionsData.map(item => ({
+                module: mod,
+                question: item.q,
+                option: item.opt,
+                answer: letters[item.ansIdx] || "A",
+                solution: item.exp,
+                pm: pmVal,
+                nm: nmVal,
+                language: "hi"
+            }));
+
+            document.getElementById('mrAppOutput').value = JSON.stringify(appData, null, 2);
+        }
+
+        function generateTeleCode() {
+            const teleData = mrQuestionsData.map(item => ({
+                question: item.q,
+                options: item.opt,
+                correct_index: item.ansIdx,
+                explanation: item.exp
+            }));
+
+            document.getElementById('mrTeleOutput').value = JSON.stringify(teleData, null, 2);
+        }
+    </script>
+</div>
